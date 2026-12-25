@@ -7,9 +7,11 @@ services:
 
   # Local OpenAI-compatible model server on the GPU. Uncomment when the project needs one,
   # then point LLM_BASE_URL at http://vllm:8000/v1 (from other services) or http://localhost:8000/v1.
+  # Flags sized for a 6 GB GPU (Windows keeps ~1 GB); raise them on bigger GPUs.
   # vllm:
   #   image: vllm/vllm-openai:latest
-  #   command: ["--model", "Qwen/Qwen2.5-Coder-1.5B-Instruct", "--max-model-len", "4096", "--gpu-memory-utilization", "0.85"]
+  #   command: ["--model", "Qwen/Qwen2.5-Coder-1.5B-Instruct", "--max-model-len", "4096", "--max-num-seqs", "32",
+  #             "--gpu-memory-utilization", "0.80", "--kv-cache-memory", "857306112"]
   #   ports: ["8000:8000"]
   #   volumes: ["~/.cache/huggingface:/root/.cache/huggingface"]
   #   ipc: host
