@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+
+# Local artefacts
+data/
+.llmlogs/
+.cache/
+wandb/
+mlruns/
+*.duckdb
+*.duckdb.wal
+evals/results/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

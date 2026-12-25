@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+
+  # Local OpenAI-compatible model server on the GPU. Uncomment when the project needs one,
+  # then point LLM_BASE_URL at http://vllm:8000/v1 (from other services) or http://localhost:8000/v1.
+  # vllm:
+  #   image: vllm/vllm-openai:latest
+  #   command: ["--model", "Qwen/Qwen2.5-Coder-1.5B-Instruct", "--max-model-len", "4096", "--gpu-memory-utilization", "0.85"]
+  #   ports: ["8000:8000"]
+  #   volumes: ["~/.cache/huggingface:/root/.cache/huggingface"]
+  #   ipc: host
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices: [{driver: nvidia, count: all, capabilities: [gpu]}]

@@ -1,0 +1,9 @@
+# USD per 1M tokens, keyed by the exact model id you pass as `model=`.
+# Fill paid models from the provider's pricing page and update `as_of` when you do;
+# every logged call records `as_of`, so old runs stay interpretable after price changes.
+# Models missing here are logged with cost_usd = null (and a warning).
+as_of: "YYYY-MM-DD"
+models:
+  # Self-hosted models: $0 per token here; GPU $/hour is accounted separately (see P5).
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": {input: 0.0, output: 0.0}
+  # "<provider-model-id>": {input: 0.0, output: 0.0, cached_input: 0.0}
