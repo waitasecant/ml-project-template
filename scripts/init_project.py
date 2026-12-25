@@ -54,6 +54,16 @@ def main() -> int:
 
     src.rename(src.with_name(package))
     print(f"renamed src/{OLD_PACKAGE} -> src/{package}")
+
+    if package != dist.replace("-", "_"):
+        # uv_build derives the module from the distribution name unless told otherwise.
+        pyproject = ROOT / "pyproject.toml"
+        text = pyproject.read_text(encoding="utf-8")
+        marker = 'build-backend = "uv_build"\n'
+        section = f'\n[tool.uv.build-backend]\nmodule-name = "{package}"\n'
+        pyproject.write_text(text.replace(marker, marker + section, 1), encoding="utf-8")
+        print(f"set [tool.uv.build-backend] module-name = {package!r}")
+
     print("Next: uv lock && make check, then fill in README.md and pyproject description.")
     return 0
 
